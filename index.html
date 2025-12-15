@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRGen - Crie QR Codes Online</title>
+<meta name="description" content="QRGen é um gerador de QR Code gratuito e confiável. Crie QR Codes para links, textos ou contatos rapidamente e baixe-os.">
+<style>
+body { font-family: 'Arial', sans-serif; background: #f9f9f9; margin:0; padding:0; color:#333; }
+header { background: #1abc9c; color: white; padding: 25px 20px; text-align: center; }
+header h1 { margin: 0; font-size: 2em; }
+header p { margin: 5px 0 15px; font-size: 1em; }
+header nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: 500; }
+header nav a:hover { text-decoration: underline; }
+.container { max-width: 900px; margin: 40px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display:flex; flex-wrap:wrap; }
+.left-section, .right-section { flex:1; min-width:280px; padding:20px; box-sizing:border-box; }
+.left-section { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.right-section { display:flex; flex-direction:column; justify-content:flex-start; }
+label { margin:10px 0 5px; font-weight:600; }
+input[type=text] { width:100%; padding:12px; font-size:1em; border-radius:6px; border:1px solid #ccc; margin-bottom:15px; }
+button { padding:12px; font-size:1em; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; margin-top:10px; transition:0.2s; }
+button:hover { background:#16a085; }
+#adTop, #adMiddle, #adBottom { width:100%; text-align:center; background:#ecf0f1; padding:15px; margin:15px 0; border-radius:6px; color:#555; font-style:italic; }
+#qrcode { margin-top:20px; }
+footer { background:#2c3e50; color:white; text-align:center; padding:25px; margin-top:40px; }
+footer a { color:#1abc9c; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+@media(max-width:800px){
+  .container{ flex-direction:column; }
+  .left-section, .right-section{ width:100%; padding:15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>QRGen</h1>
+<p>Gerador de QR Codes rápido e confiável</p>
+<nav>
+<a href="#generator">Gerador</a>
+<a href="#about">Sobre</a>
+<a href="#privacy">Política de Privacidade</a>
+</nav>
+<div id="adTop">[Espaço para anúncio topo]</div>
+</header>
+
+<div class="container" id="generator">
+  <div class="left-section">
+    <div id="qrcode">Seu QR Code aparecerá aqui</div>
+    <button onclick="downloadQRCode()">Baixar QR Code</button>
+    <div id="adMiddle">[Espaço para anúncio QR]</div>
+  </div>
+
+  <div class="right-section">
+    <p style="margin-bottom:20px;">Digite um link, texto ou informação que deseja transformar em QR Code. QRGen é gratuito e seguro.</p>
+    <label for="textInput">Texto ou Link:</label>
+    <input type="text" id="textInput" placeholder="Ex: https://meulink.com">
+    <button onclick="generateQRCode()">Gerar QR Code</button>
+    <p style="margin-top:20px;">Dica: QR Codes podem ser usados para links rápidos, contatos ou compartilhamento de informações sem precisar digitar.</p>
+    <div id="adBottom">[Espaço para anúncio abaixo do gerador]</div>
+  </div>
+</div>
+
+<div class="container" id="about">
+<h2>Sobre o QRGen</h2>
+<p>QRGen é uma ferramenta online que permite gerar QR Codes rapidamente, sem necessidade de cadastro ou instalação. Ideal para uso pessoal ou profissional.</p>
+</div>
+
+<div class="container" id="privacy">
+<h2>Política de Privacidade</h2>
+<p>Este site utiliza Google AdSense para monetização. Nenhuma informação pessoal é vendida ou compartilhada com terceiros. Cookies podem ser usados para exibir anúncios relevantes.</p>
+</div>
+
+<footer>
+<p>&copy; 2025 QRGen | <a href="#privacy">Política de Privacidade</a></p>
+</footer>
+
+<!-- Biblioteca QRCode.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let qrcode;
+function generateQRCode(){
+  const text = document.getElementById('textInput').value.trim();
+  if(!text){ alert('Digite um texto ou link para gerar o QR Code!'); return; }
+  document.getElementById('qrcode').innerHTML = "";
+  qrcode = new QRCode(document.getElementById("qrcode"), {
+    text: text,
+    width: 250,
+    height: 250,
+    colorDark : "#2c3e50",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+  });
+}
+
+function downloadQRCode(){
+  if(!qrcode){ alert('Primeiro gere um QR Code!'); return; }
+  const qrImg = document.querySelector('#qrcode img') || document.querySelector('#qrcode canvas');
+  let imgSrc;
+  if(qrImg.tagName === 'IMG'){ imgSrc = qrImg.src; } 
+  else { imgSrc = qrImg.toDataURL("image/png"); }
+  const link = document.createElement('a');
+  link.href = imgSrc;
+  link.download = 'qrcode.png';
+  link.click();
+}
+</script>
+
+</body>
+</html>
